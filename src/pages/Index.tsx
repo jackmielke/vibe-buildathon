@@ -95,7 +95,7 @@ const Index = () => {
           duration: 0.6
         }}>
             <a href="https://lu.ma/lovable-hackathon-placeholder" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-6 py-3 md:px-8 md:py-4 rounded-xl btn-hero text-base md:text-lg font-display animate-glow-pulse">
-              Register on Luma
+              Register 
               <ArrowRight className="w-5 h-5" />
             </a>
           </motion.div>
