@@ -5,10 +5,10 @@ const Index = () => {
   return <main className="h-screen w-screen overflow-hidden relative bg-background">
       {/* Background astronaut image */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <img src={astronautHero} alt="Astronaut floating with a heart balloon" className="h-full w-full object-contain opacity-40 md:opacity-50 scale-110 md:scale-100" />
-        {/* Gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/80" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/50 via-transparent to-background/50" />
+        <img src={astronautHero} alt="Astronaut floating with a heart balloon" className="h-full w-full object-cover opacity-80 md:opacity-90" />
+        {/* Subtle gradient overlays for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/30 via-transparent to-background/30" />
       </div>
 
       {/* Content */}
