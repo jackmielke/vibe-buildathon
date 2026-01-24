@@ -44,7 +44,7 @@ const CountdownTimer = () => {
   ];
 
   return (
-    <div className="flex gap-2 md:gap-3">
+    <div className="inline-flex gap-2 md:gap-3 bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-3 md:px-5 md:py-4 shadow-lg">
       {timeUnits.map((unit, index) => (
         <motion.div
           key={unit.label}
@@ -53,12 +53,12 @@ const CountdownTimer = () => {
           transition={{ delay: 2.55 + index * 0.1, duration: 0.4 }}
           className="flex flex-col items-center"
         >
-          <div className="bg-black/40 backdrop-blur-md border border-white/10 rounded-lg px-2 py-1.5 md:px-3 md:py-2 min-w-[40px] md:min-w-[52px]">
-            <span className="text-lg md:text-2xl font-display font-bold text-white tabular-nums">
+          <div className="bg-white/10 backdrop-blur-sm border border-white/5 rounded-lg px-2 py-1.5 md:px-3 md:py-2 min-w-[40px] md:min-w-[52px]">
+            <span className="text-lg md:text-2xl font-display font-bold text-white tabular-nums text-center block">
               {String(unit.value).padStart(2, "0")}
             </span>
           </div>
-          <span className="text-[10px] md:text-xs text-white/50 mt-1 uppercase tracking-wide">
+          <span className="text-[10px] md:text-xs text-white/70 mt-1.5 uppercase tracking-wide font-medium">
             {unit.label}
           </span>
         </motion.div>
