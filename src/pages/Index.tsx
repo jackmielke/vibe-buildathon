@@ -1,15 +1,46 @@
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin, Calendar } from "lucide-react";
-import astronautHero from "@/assets/astronaut-hero.png";
+import astronautBalloon from "@/assets/astronaut-balloon.png";
+import cityscapeBg from "@/assets/cityscape-bg.png";
+
 const Index = () => {
-  return <main className="h-screen w-screen overflow-hidden relative bg-background">
-      {/* Background astronaut image */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <img src={astronautHero} alt="Astronaut floating with a heart balloon" className="h-full w-full object-cover opacity-80 md:opacity-90" />
-        {/* Subtle gradient overlays for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/30 via-transparent to-background/30" />
+  return <main className="h-screen w-screen overflow-hidden relative bg-[#0a0a0a]">
+      {/* Surreal cityscape background */}
+      <div className="absolute inset-0">
+        <img 
+          src={cityscapeBg} 
+          alt="Surreal cityscape" 
+          className="h-full w-full object-cover" 
+        />
+        {/* Subtle center vignette for text readability */}
+        <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-black/40" />
       </div>
+
+      {/* Floating astronaut */}
+      <motion.div
+        className="absolute z-10 pointer-events-none"
+        style={{
+          right: '5%',
+          bottom: '10%',
+          width: 'clamp(180px, 35vw, 400px)',
+        }}
+        animate={{
+          y: [0, -20, 0],
+          x: [0, 10, 0],
+          rotate: [-2, 2, -2],
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      >
+        <img 
+          src={astronautBalloon} 
+          alt="Astronaut floating with a heart balloon" 
+          className="w-full h-auto drop-shadow-2xl"
+        />
+      </motion.div>
 
       {/* Content */}
       <div className="relative z-10 h-full flex flex-col justify-between p-6 md:p-12">
