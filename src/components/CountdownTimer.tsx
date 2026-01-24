@@ -9,7 +9,7 @@ interface TimeLeft {
 }
 
 const CountdownTimer = () => {
-  const targetDate = new Date("2025-02-14T10:00:00-08:00"); // 10 AM PST on Feb 14
+  const targetDate = new Date("2026-02-14T10:00:00-08:00"); // 10 AM PST on Feb 14, 2026
 
   const calculateTimeLeft = (): TimeLeft => {
     const difference = targetDate.getTime() - new Date().getTime();
