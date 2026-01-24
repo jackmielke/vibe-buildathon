@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, Calendar } from "lucide-react";
 import astronautBalloon from "@/assets/astronaut-balloon.png";
 import cityscapeBg from "@/assets/cityscape-bg.png";
 import AmbientParticles from "@/components/AmbientParticles";
+import CountdownTimer from "@/components/CountdownTimer";
 
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -161,7 +162,7 @@ const Index = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.6, duration: 0.6 }}
-            className="flex flex-wrap gap-4 justify-center md:justify-start mb-8"
+            className="flex flex-wrap gap-4 justify-center md:justify-start mb-4"
           >
             <div className="flex items-center gap-2 text-white/70 text-sm">
               <Calendar className="w-4 h-4 text-secondary" />
@@ -173,6 +174,16 @@ const Index = () => {
             </div>
           </motion.div>
 
+          {/* Countdown Timer */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.65, duration: 0.6 }}
+            className="mb-6"
+          >
+            <CountdownTimer />
+          </motion.div>
+
           {/* CTA Button */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -180,7 +191,7 @@ const Index = () => {
             transition={{ delay: 2.7, duration: 0.6 }}
           >
             <a
-              href="https://lu.ma/lovable-hackathon-placeholder"
+              href="https://luma.com/vibe-buildathon"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-6 py-3 md:px-8 md:py-4 rounded-xl btn-hero text-base md:text-lg font-display animate-glow-pulse"
