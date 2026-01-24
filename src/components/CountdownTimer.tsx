@@ -44,7 +44,21 @@ const CountdownTimer = () => {
   ];
 
   return (
-    <div className="inline-flex gap-2 md:gap-3 bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-3 md:px-5 md:py-4 shadow-lg">
+    <motion.div 
+      className="inline-flex gap-2 md:gap-3 bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-3 md:px-5 md:py-4 shadow-lg"
+      animate={{
+        boxShadow: [
+          "0 0 20px 0px rgba(248, 113, 113, 0.15)",
+          "0 0 35px 5px rgba(248, 113, 113, 0.25)",
+          "0 0 20px 0px rgba(248, 113, 113, 0.15)",
+        ],
+      }}
+      transition={{
+        duration: 3,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    >
       {timeUnits.map((unit, index) => (
         <motion.div
           key={unit.label}
@@ -63,7 +77,7 @@ const CountdownTimer = () => {
           </span>
         </motion.div>
       ))}
-    </div>
+    </motion.div>
   );
 };
 
