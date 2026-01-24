@@ -83,7 +83,7 @@ const Index = () => {
 
       {/* Floating astronaut */}
       <motion.div
-        className="absolute z-10 pointer-events-none"
+        className="absolute z-30 pointer-events-none"
         style={{
           right: "2%",
           bottom: "5%",
