@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { ArrowRight, MapPin, Calendar } from "lucide-react";
 import astronautBalloon from "@/assets/astronaut-balloon.png";
 import cityscapeBg from "@/assets/cityscape-bg.png";
+import lovableIcon from "@/assets/lovable-icon.svg";
 import AmbientParticles from "@/components/AmbientParticles";
 import CountdownTimer from "@/components/CountdownTimer";
 const Index = () => {
