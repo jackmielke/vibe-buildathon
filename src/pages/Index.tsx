@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { ArrowRight, MapPin, Calendar } from "lucide-react";
 import astronautBalloon from "@/assets/astronaut-balloon.png";
 import cityscapeBg from "@/assets/cityscape-bg.png";
-import lovableIcon from "@/assets/lovable-icon.svg";
+import lovableLogo from "@/assets/lovable-logo-full.png";
 import AmbientParticles from "@/components/AmbientParticles";
 import CountdownTimer from "@/components/CountdownTimer";
 const Index = () => {
@@ -141,8 +141,7 @@ const Index = () => {
             <span className="w-px h-4 bg-white/20" />
             <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80">
               Partnered with
-              <img src={lovableIcon} alt="Lovable" className="w-5 h-5 inline-block" />
-              <span className="text-gradient-coral font-semibold">Lovable</span>
+              <img src={lovableLogo} alt="Lovable" className="h-4 inline-block" />
             </span>
           </div>
         </motion.div>
