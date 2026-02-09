@@ -141,8 +141,7 @@ const Index = () => {
             <span className="w-px h-4 bg-white/20" />
             <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80">
               Partnered with
-              <img src={lovableIcon} alt="Lovable" className="w-5 h-5 inline-block" />
-              <span className="text-gradient-coral font-semibold">Lovable</span>
+              <img src={lovableLogo} alt="Lovable" className="h-4 inline-block" />
             </span>
           </div>
         </motion.div>
