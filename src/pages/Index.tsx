@@ -134,9 +134,15 @@ const Index = () => {
         delay: 2.1,
         duration: 0.6
       }} className="flex justify-center md:justify-start">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/40 border border-white/10 backdrop-blur-md">
+          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/40 border border-white/10 backdrop-blur-md">
             <span className="text-sm font-medium text-white/80">
               Floor 16 • Frontier Tower • SF
+            </span>
+            <span className="w-px h-4 bg-white/20" />
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80">
+              Partnered with
+              <img src={lovableIcon} alt="Lovable" className="w-5 h-5 inline-block" />
+              <span className="text-gradient-coral font-semibold">Lovable</span>
             </span>
           </div>
         </motion.div>
