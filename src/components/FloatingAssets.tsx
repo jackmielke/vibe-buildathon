@@ -32,7 +32,7 @@ const items: FloatingItem[] = [
     yDuration: 8,
     xDuration: 10,
     rotateDuration: 12,
-    delay: 2.4,
+    delay: 0,
     opacity: 0.7,
   },
   {
@@ -46,7 +46,7 @@ const items: FloatingItem[] = [
     yDuration: 9,
     xDuration: 11,
     rotateDuration: 10,
-    delay: 2.8,
+    delay: 0.2,
     opacity: 0.6,
   },
   {
@@ -60,7 +60,7 @@ const items: FloatingItem[] = [
     yDuration: 10,
     xDuration: 13,
     rotateDuration: 14,
-    delay: 2.6,
+    delay: 0.1,
     opacity: 0.5,
   },
   {
@@ -74,7 +74,7 @@ const items: FloatingItem[] = [
     yDuration: 7,
     xDuration: 9,
     rotateDuration: 11,
-    delay: 3.0,
+    delay: 0.3,
     opacity: 0.65,
   },
   {
@@ -88,7 +88,7 @@ const items: FloatingItem[] = [
     yDuration: 8.5,
     xDuration: 10.5,
     rotateDuration: 9,
-    delay: 2.5,
+    delay: 0.15,
     opacity: 0.55,
   },
 ];
@@ -102,6 +102,7 @@ const FloatingAssets = () => {
           className="absolute z-20 pointer-events-none"
           style={item.position}
           initial={{ opacity: 0, scale: 0.6 }}
+          exit={{ opacity: 0, scale: 0.3, transition: { duration: 0.4 } }}
           animate={{
             opacity: item.opacity,
             scale: 1,

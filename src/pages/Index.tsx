@@ -9,6 +9,7 @@ import CountdownTimer from "@/components/CountdownTimer";
 import FloatingAssets from "@/components/FloatingAssets";
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const [showEasterEgg, setShowEasterEgg] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 1800);
     return () => clearTimeout(timer);
@@ -82,46 +83,30 @@ const Index = () => {
         <AmbientParticles />
       </motion.div>
 
-      {/* Floating sponsor/partner assets */}
-      <FloatingAssets />
+      {/* Floating sponsor/partner assets — Easter egg */}
+      <AnimatePresence>
+        {showEasterEgg && <FloatingAssets />}
+      </AnimatePresence>
 
-      {/* Floating astronaut */}
-      <motion.div className="absolute z-30 pointer-events-none" style={{
-      right: "2%",
-      bottom: "5%"
-    }} initial={{
-      opacity: 0,
-      y: 100,
-      x: 50
-    }} animate={{
-      opacity: 1,
-      y: [0, -15, 0],
-      x: [0, 8, 0],
-      rotate: [-1, 1.5, -1]
-    }} transition={{
-      opacity: {
-        duration: 0.8,
-        delay: 2
-      },
-      y: {
-        duration: 7,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: 2.5
-      },
-      x: {
-        duration: 9,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: 2.5
-      },
-      rotate: {
-        duration: 8,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: 2.5
-      }
-    }}>
+      {/* Floating astronaut — click to trigger Easter egg */}
+      <motion.div
+        className="absolute z-30 cursor-pointer"
+        style={{ right: "2%", bottom: "5%" }}
+        onClick={() => setShowEasterEgg((prev) => !prev)}
+        initial={{ opacity: 0, y: 100, x: 50 }}
+        animate={{
+          opacity: 1,
+          y: [0, -15, 0],
+          x: [0, 8, 0],
+          rotate: [-1, 1.5, -1],
+        }}
+        transition={{
+          opacity: { duration: 0.8, delay: 2 },
+          y: { duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2.5 },
+          x: { duration: 9, repeat: Infinity, ease: "easeInOut", delay: 2.5 },
+          rotate: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2.5 },
+        }}
+      >
         <img src={astronautBalloon} alt="Astronaut floating with a heart balloon" className="w-[140px] sm:w-[200px] md:w-[280px] lg:w-[340px] h-auto drop-shadow-2xl" />
       </motion.div>
 
@@ -138,19 +123,19 @@ const Index = () => {
         delay: 2.1,
         duration: 0.6
       }} className="flex justify-center md:justify-start">
-          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-black/40 border border-white/10 backdrop-blur-md">
-            <span className="text-sm font-medium text-white/80">
+          <div className="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-black/40 border border-white/10 backdrop-blur-md flex-wrap justify-center">
+            <span className="text-xs sm:text-sm font-medium text-white/80 whitespace-nowrap">
               Floor 16 • Frontier Tower • SF
             </span>
-            <span className="w-px h-5 bg-white/20" />
+            <span className="hidden sm:block w-px h-5 bg-white/20" />
             <a
               href="https://lovable.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors group"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium text-white/90 hover:text-white transition-colors group whitespace-nowrap"
             >
               Partnering with
-              <img src={lovableLogo} alt="Lovable" className="h-4 inline-block group-hover:brightness-125 transition-all" />
+              <img src={lovableLogo} alt="Lovable" className="h-3.5 sm:h-4 inline-block group-hover:brightness-125 transition-all" />
             </a>
           </div>
         </motion.div>
