@@ -238,7 +238,7 @@ const Index = () => {
             href="https://lovable.dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/40 border border-white/10 backdrop-blur-md text-xs font-medium tracking-wide text-white/90 hover:text-white transition-colors group uppercase"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/40 border border-white/10 backdrop-blur-md text-xs font-medium tracking-wide text-white/90 hover:text-white transition-colors group"
           >
             A
             <img src={lovableLogo} alt="Lovable" className="h-3 inline-block group-hover:brightness-125 transition-all" />
