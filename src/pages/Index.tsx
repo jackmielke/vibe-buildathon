@@ -88,43 +88,25 @@ const Index = () => {
         {showEasterEgg && <FloatingAssets />}
       </AnimatePresence>
 
-      {/* Floating astronaut */}
-      <motion.div className="absolute z-30 pointer-events-none" style={{
-      right: "2%",
-      bottom: "5%"
-    }} initial={{
-      opacity: 0,
-      y: 100,
-      x: 50
-    }} animate={{
-      opacity: 1,
-      y: [0, -15, 0],
-      x: [0, 8, 0],
-      rotate: [-1, 1.5, -1]
-    }} transition={{
-      opacity: {
-        duration: 0.8,
-        delay: 2
-      },
-      y: {
-        duration: 7,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: 2.5
-      },
-      x: {
-        duration: 9,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: 2.5
-      },
-      rotate: {
-        duration: 8,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: 2.5
-      }
-    }}>
+      {/* Floating astronaut — click to trigger Easter egg */}
+      <motion.div
+        className="absolute z-30 cursor-pointer"
+        style={{ right: "2%", bottom: "5%" }}
+        onClick={() => setShowEasterEgg((prev) => !prev)}
+        initial={{ opacity: 0, y: 100, x: 50 }}
+        animate={{
+          opacity: 1,
+          y: [0, -15, 0],
+          x: [0, 8, 0],
+          rotate: [-1, 1.5, -1],
+        }}
+        transition={{
+          opacity: { duration: 0.8, delay: 2 },
+          y: { duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2.5 },
+          x: { duration: 9, repeat: Infinity, ease: "easeInOut", delay: 2.5 },
+          rotate: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2.5 },
+        }}
+      >
         <img src={astronautBalloon} alt="Astronaut floating with a heart balloon" className="w-[140px] sm:w-[200px] md:w-[280px] lg:w-[340px] h-auto drop-shadow-2xl" />
       </motion.div>
 
