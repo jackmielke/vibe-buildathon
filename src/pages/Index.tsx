@@ -146,7 +146,7 @@ const Index = () => {
               className="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors group"
             >
               Partnering with
-              <img src={lovableLogo} alt="Lovable" className="h-5 inline-block group-hover:brightness-125 transition-all" />
+              <img src={lovableLogo} alt="Lovable" className="h-4 inline-block group-hover:brightness-125 transition-all" />
             </a>
           </div>
         </motion.div>
