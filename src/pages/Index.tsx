@@ -123,20 +123,10 @@ const Index = () => {
         delay: 2.1,
         duration: 0.6
       }} className="flex justify-center md:justify-start">
-          <div className="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-black/40 border border-white/10 backdrop-blur-md flex-wrap justify-center">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-black/40 border border-white/10 backdrop-blur-md">
             <span className="text-xs sm:text-sm font-medium text-white/80 whitespace-nowrap">
               Floor 16 • Frontier Tower • SF
             </span>
-            <span className="hidden sm:block w-px h-5 bg-white/20" />
-            <a
-              href="https://lovable.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium text-white/90 hover:text-white transition-colors group whitespace-nowrap"
-            >
-              Partnering with
-              <img src={lovableLogo} alt="Lovable" className="h-3.5 sm:h-4 inline-block group-hover:brightness-125 transition-all" />
-            </a>
           </div>
         </motion.div>
 
@@ -237,8 +227,24 @@ const Index = () => {
           </motion.div>
         </div>
 
-        {/* Bottom spacer */}
-        <div className="h-8" />
+        {/* Bottom Lovable badge */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3, duration: 0.8 }}
+          className="flex justify-center md:justify-start"
+        >
+          <a
+            href="https://lovable.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/40 border border-white/10 backdrop-blur-md text-xs text-white/70 hover:text-white/90 transition-colors group"
+          >
+            A
+            <img src={lovableLogo} alt="Lovable" className="h-3 inline-block group-hover:brightness-125 transition-all" />
+            community event
+          </a>
+        </motion.div>
       </div>
     </main>;
 };
