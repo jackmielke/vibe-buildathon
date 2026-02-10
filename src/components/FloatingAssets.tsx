@@ -32,7 +32,7 @@ const items: FloatingItem[] = [
     yDuration: 8,
     xDuration: 10,
     rotateDuration: 12,
-    delay: 2.4,
+    delay: 0,
     opacity: 0.7,
   },
   {
