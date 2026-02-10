@@ -227,8 +227,24 @@ const Index = () => {
           </motion.div>
         </div>
 
-        {/* Bottom spacer */}
-        <div className="h-8" />
+        {/* Bottom Lovable badge */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3, duration: 0.8 }}
+          className="flex justify-center md:justify-start"
+        >
+          <a
+            href="https://lovable.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/40 border border-white/10 backdrop-blur-md text-xs text-white/70 hover:text-white/90 transition-colors group"
+          >
+            A
+            <img src={lovableLogo} alt="Lovable" className="h-3 inline-block group-hover:brightness-125 transition-all" />
+            community event
+          </a>
+        </motion.div>
       </div>
     </main>;
 };
