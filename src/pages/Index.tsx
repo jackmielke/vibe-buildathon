@@ -134,15 +134,22 @@ const Index = () => {
         delay: 2.1,
         duration: 0.6
       }} className="flex justify-center md:justify-start">
-          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/40 border border-white/10 backdrop-blur-md">
+          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-black/40 border border-white/10 backdrop-blur-md">
             <span className="text-sm font-medium text-white/80">
               Floor 16 • Frontier Tower • SF
             </span>
-            <span className="w-px h-4 bg-white/20" />
-            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80">
-              Partnered with
-              <img src={lovableLogo} alt="Lovable" className="h-4 inline-block" />
-            </span>
+            <span className="w-px h-5 bg-white/20" />
+            <a
+              href="https://lovable.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors group"
+            >
+              Made with
+              <span className="text-primary">♥</span>
+              by
+              <img src={lovableLogo} alt="Lovable" className="h-5 inline-block group-hover:brightness-125 transition-all" />
+            </a>
           </div>
         </motion.div>
 
