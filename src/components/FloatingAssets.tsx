@@ -102,6 +102,7 @@ const FloatingAssets = () => {
           className="absolute z-20 pointer-events-none"
           style={item.position}
           initial={{ opacity: 0, scale: 0.6 }}
+          exit={{ opacity: 0, scale: 0.3, transition: { duration: 0.4 } }}
           animate={{
             opacity: item.opacity,
             scale: 1,
