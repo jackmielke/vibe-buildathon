@@ -6,6 +6,7 @@ import cityscapeBg from "@/assets/cityscape-bg.png";
 import lovableLogo from "@/assets/lovable-logo-full.png";
 import AmbientParticles from "@/components/AmbientParticles";
 import CountdownTimer from "@/components/CountdownTimer";
+import FloatingAssets from "@/components/FloatingAssets";
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
