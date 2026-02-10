@@ -83,8 +83,10 @@ const Index = () => {
         <AmbientParticles />
       </motion.div>
 
-      {/* Floating sponsor/partner assets */}
-      <FloatingAssets />
+      {/* Floating sponsor/partner assets — Easter egg */}
+      <AnimatePresence>
+        {showEasterEgg && <FloatingAssets />}
+      </AnimatePresence>
 
       {/* Floating astronaut */}
       <motion.div className="absolute z-30 pointer-events-none" style={{
