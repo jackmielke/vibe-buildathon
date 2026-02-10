@@ -145,9 +145,7 @@ const Index = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors group"
             >
-              Made with
-              <span className="text-primary">♥</span>
-              by
+              Partnering with
               <img src={lovableLogo} alt="Lovable" className="h-5 inline-block group-hover:brightness-125 transition-all" />
             </a>
           </div>
