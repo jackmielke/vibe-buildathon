@@ -9,6 +9,7 @@ import CountdownTimer from "@/components/CountdownTimer";
 import FloatingAssets from "@/components/FloatingAssets";
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const [showEasterEgg, setShowEasterEgg] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 1800);
     return () => clearTimeout(timer);
