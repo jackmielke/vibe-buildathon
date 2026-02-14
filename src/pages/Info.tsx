@@ -188,14 +188,49 @@ const Info = () => {
           ))}
         </motion.div>
 
-        {/* QR Code */}
+        {/* Lovable Promo Code */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.0, duration: 0.6 }}
-          className="flex flex-col items-center gap-3 pt-2"
+          className="rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/10 p-5"
         >
-          <p className="text-white/40 text-xs uppercase tracking-widest font-display">Share the Vibes</p>
+          <div className="flex items-center gap-2 mb-3">
+            <img src={lovableLogo} alt="Lovable" className="h-4" />
+            <span className="font-display font-semibold text-white text-sm uppercase tracking-wider">
+              Free Pro Access
+            </span>
+          </div>
+          <p className="text-white/60 text-sm mb-4 leading-relaxed">
+            Get free Lovable Pro Plan 1 (100 credits, $25 value) during the event.
+          </p>
+          <div className="flex items-center justify-between bg-white/[0.04] rounded-xl p-3 border border-white/5 mb-4">
+            <div>
+              <p className="text-white/50 text-xs uppercase tracking-wide mb-0.5">Discount Code</p>
+              <p className="text-white font-bold font-display text-lg tracking-wide">VIBELOVEHACK</p>
+            </div>
+            <button
+              onClick={() => copyToClipboard("VIBELOVEHACK", "promo")}
+              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-white/60 hover:text-white"
+            >
+              {copiedField === "promo" ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+            </button>
+          </div>
+          <ol className="text-white/50 text-xs space-y-1.5 list-decimal list-inside">
+            <li>Go to <a href="https://lovable.dev" target="_blank" rel="noopener noreferrer" className="text-teal underline">lovable.dev</a></li>
+            <li>Create an account or go to Settings → Plans & Credits</li>
+            <li>Select Pro Plan 1 (monthly) & enter code at checkout</li>
+          </ol>
+          <p className="text-white/30 text-[10px] mt-3">Redeem by end of event. Don't share outside the event.</p>
+        </motion.div>
+
+        {/* QR Code */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.1, duration: 0.6 }}
+          className="flex flex-col items-center pt-2"
+        >
           <div className="rounded-2xl bg-white p-3 shadow-lg shadow-white/5">
             <img src={vibeHubQr} alt="Vibe Hub QR Code" className="w-36 h-36" />
           </div>
