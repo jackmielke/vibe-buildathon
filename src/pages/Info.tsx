@@ -13,7 +13,7 @@ const WIFI_PASSWORD = "vibecheck2026";
 const links = [
   {
     label: "Residency Group Chat",
-    url: "https://t.me/vibe-residency",
+    url: "https://t.me/+yjwxvderAC5hN2Ux",
     icon: MessageCircle,
     color: "from-[hsl(199,89%,60%)] to-[hsl(180,70%,50%)]",
   },
