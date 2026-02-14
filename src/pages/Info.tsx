@@ -24,9 +24,9 @@ const links = [
     color: "from-[hsl(330,80%,70%)] to-[hsl(0,85%,70%)]",
   },
   {
-    label: "EdgeEsmeralda.com",
-    url: "mailto:edge@esmeralda.com",
-    icon: Mail,
+    label: "Edge Esmeralda",
+    url: "https://www.edgeesmeralda.com",
+    icon: ExternalLink,
     color: "from-[hsl(0,85%,65%)] to-[hsl(15,85%,65%)]",
   },
 ];
