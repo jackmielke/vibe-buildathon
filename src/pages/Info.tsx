@@ -3,7 +3,8 @@ import { useState, useRef } from "react";
 import { ArrowLeft, Wifi, MessageCircle, Mail, ExternalLink, Copy, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import lovableLogo from "@/assets/lovable-logo-full.png";
-import astronautHero from "@/assets/astronaut-hero.png";
+import astronautBalloon from "@/assets/astronaut-balloon.png";
+import cityscapeBg from "@/assets/cityscape-bg.png";
 import AmbientParticles from "@/components/AmbientParticles";
 
 const WIFI_SSID = "VIBE-BUILDATHON";
@@ -48,6 +49,12 @@ const Info = () => {
     <main ref={containerRef} className="min-h-screen w-screen relative overflow-x-hidden"
       style={{ background: "linear-gradient(160deg, hsl(250 30% 8%) 0%, hsl(230 25% 5%) 40%, hsl(200 30% 8%) 100%)" }}
     >
+      {/* Cityscape background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30 pointer-events-none"
+        style={{ backgroundImage: `url(${cityscapeBg})` }}
+      />
+
       {/* Parallax gradient orbs */}
       <motion.div
         className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full opacity-20 pointer-events-none"
@@ -84,7 +91,7 @@ const Info = () => {
           rotate: { duration: 9, repeat: Infinity, ease: "easeInOut", delay: 2 },
         }}
       >
-        <img src={astronautHero} alt="Floating astronaut" className="w-[100px] sm:w-[140px] h-auto drop-shadow-2xl" />
+        <img src={astronautBalloon} alt="Floating astronaut" className="w-[80px] sm:w-[110px] h-auto drop-shadow-2xl" />
       </motion.div>
 
       {/* Content */}
