@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useState, useRef } from "react";
 import { ArrowLeft, Wifi, MessageCircle, Mail, ExternalLink, Copy, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import lovableLogo from "@/assets/lovable-logo-full.png";
@@ -32,6 +32,11 @@ const links = [
 
 const Info = () => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const containerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: containerRef });
+  const orbTopY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const orbBottomY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const orbTopX = useTransform(scrollYProgress, [0, 1], [0, 40]);
 
   const copyToClipboard = (text: string, field: string) => {
     navigator.clipboard.writeText(text);
@@ -40,10 +45,18 @@ const Info = () => {
   };
 
   return (
-    <main className="min-h-screen w-screen relative overflow-x-hidden"
+    <main ref={containerRef} className="min-h-screen w-screen relative overflow-x-hidden"
       style={{ background: "linear-gradient(160deg, hsl(250 30% 8%) 0%, hsl(230 25% 5%) 40%, hsl(200 30% 8%) 100%)" }}
     >
-      {/* Subtle gradient orbs for unique bg */}
+      {/* Parallax gradient orbs */}
+      <motion.div
+        className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full opacity-20 pointer-events-none"
+        style={{ background: "radial-gradient(circle, hsl(199 89% 60% / 0.3), transparent 70%)", y: orbTopY, x: orbTopX }}
+      />
+      <motion.div
+        className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full opacity-15 pointer-events-none"
+        style={{ background: "radial-gradient(circle, hsl(330 80% 70% / 0.3), transparent 70%)", y: orbBottomY }}
+      />
       {/* Ambient particles */}
       <motion.div
         initial={{ opacity: 0 }}
