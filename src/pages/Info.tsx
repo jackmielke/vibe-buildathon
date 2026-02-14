@@ -7,24 +7,24 @@ import astronautBalloon from "@/assets/astronaut-balloon.png";
 import cityscapeBg from "@/assets/cityscape-bg.png";
 import AmbientParticles from "@/components/AmbientParticles";
 
-const WIFI_SSID = "VIBE-BUILDATHON";
-const WIFI_PASSWORD = "vibecheck2026";
+const WIFI_SSID = "FrontierTower";
+const WIFI_PASSWORD = "frontiertower995";
 
 const links = [
   {
-    label: "Residency Group Chat",
+    label: "Vibe Residency Group Chat",
     url: "https://t.me/+yjwxvderAC5hN2Ux",
     icon: MessageCircle,
     color: "from-[hsl(199,89%,60%)] to-[hsl(180,70%,50%)]",
   },
   {
-    label: "Coding Nights Telegram",
-    url: "https://t.me/vibe-coding-nights",
+    label: "Vibe Coding Nights Telegram",
+    url: "https://t.me/+EBFzKXmJAVk5ZGU0",
     icon: MessageCircle,
     color: "from-[hsl(330,80%,70%)] to-[hsl(0,85%,70%)]",
   },
   {
-    label: "edge@esmeralda.com",
+    label: "EdgeEsmeralda.com",
     url: "mailto:edge@esmeralda.com",
     icon: Mail,
     color: "from-[hsl(0,85%,65%)] to-[hsl(15,85%,65%)]",
@@ -143,12 +143,6 @@ const Info = () => {
                 <p className="text-white/50 text-xs uppercase tracking-wide mb-0.5">Network</p>
                 <p className="text-white font-medium font-display">{WIFI_SSID}</p>
               </div>
-              <button
-                onClick={() => copyToClipboard(WIFI_SSID, "ssid")}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-white/60 hover:text-white"
-              >
-                {copiedField === "ssid" ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
-              </button>
             </div>
             <div className="h-px bg-white/10" />
             <div className="flex items-center justify-between">
