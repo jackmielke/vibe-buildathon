@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { ArrowLeft, Wifi, MessageCircle, Mail, ExternalLink, Copy, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import lovableLogo from "@/assets/lovable-logo-full.png";
+import astronautHero from "@/assets/astronaut-hero.png";
 import AmbientParticles from "@/components/AmbientParticles";
 
 const WIFI_SSID = "VIBE-BUILDATHON";
@@ -10,13 +11,13 @@ const WIFI_PASSWORD = "vibecheck2026";
 
 const links = [
   {
-    label: "VIBE Residency Group Chat",
+    label: "Residency Group Chat",
     url: "https://t.me/vibe-residency",
     icon: MessageCircle,
     color: "from-[hsl(199,89%,60%)] to-[hsl(180,70%,50%)]",
   },
   {
-    label: "VIBE Coding Nights Telegram",
+    label: "Coding Nights Telegram",
     url: "https://t.me/vibe-coding-nights",
     icon: MessageCircle,
     color: "from-[hsl(330,80%,70%)] to-[hsl(0,85%,70%)]",
@@ -45,12 +46,19 @@ const Info = () => {
   };
 
   return (
-    <main className="min-h-screen w-screen relative bg-[hsl(230,25%,5%)] overflow-x-hidden">
+    <main className="min-h-screen w-screen relative overflow-x-hidden"
+      style={{ background: "linear-gradient(160deg, hsl(250 30% 8%) 0%, hsl(230 25% 5%) 40%, hsl(200 30% 8%) 100%)" }}
+    >
+      {/* Subtle gradient orbs for unique bg */}
+      <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full opacity-20 pointer-events-none" style={{ background: "radial-gradient(circle, hsl(199 89% 60% / 0.3), transparent 70%)" }} />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full opacity-15 pointer-events-none" style={{ background: "radial-gradient(circle, hsl(330 80% 70% / 0.3), transparent 70%)" }} />
+
       {/* Loading overlay */}
       <AnimatePresence>
         {isLoading && (
           <motion.div
-            className="fixed inset-0 z-50 bg-[hsl(230,25%,5%)] flex items-center justify-center"
+            className="fixed inset-0 z-50 flex items-center justify-center"
+            style={{ background: "linear-gradient(160deg, hsl(250 30% 8%) 0%, hsl(230 25% 5%) 40%, hsl(200 30% 8%) 100%)" }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
           >
@@ -88,6 +96,27 @@ const Info = () => {
         transition={{ delay: 1.2, duration: 1 }}
       >
         <AmbientParticles />
+      </motion.div>
+
+      {/* Floating astronaut */}
+      <motion.div
+        className="absolute z-20 pointer-events-none"
+        style={{ right: "4%", bottom: "8%" }}
+        initial={{ opacity: 0, y: 60 }}
+        animate={{
+          opacity: 0.7,
+          y: [0, -12, 0],
+          x: [0, 6, 0],
+          rotate: [-2, 2, -2],
+        }}
+        transition={{
+          opacity: { duration: 0.8, delay: 1.5 },
+          y: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 },
+          x: { duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 },
+          rotate: { duration: 9, repeat: Infinity, ease: "easeInOut", delay: 2 },
+        }}
+      >
+        <img src={astronautHero} alt="Floating astronaut" className="w-[100px] sm:w-[140px] h-auto drop-shadow-2xl" />
       </motion.div>
 
       {/* Content */}
