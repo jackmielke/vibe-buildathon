@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import lovableLogo from "@/assets/lovable-logo-full.png";
 import astronautBalloon from "@/assets/astronaut-balloon.png";
 import cityscapeBg from "@/assets/cityscape-bg.png";
+import vibeHubQr from "@/assets/vibe-hub-qr.jpg";
 import AmbientParticles from "@/components/AmbientParticles";
 
 const WIFI_SSID = "FrontierTower";
@@ -187,12 +188,25 @@ const Info = () => {
           ))}
         </motion.div>
 
+        {/* QR Code */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.0, duration: 0.6 }}
+          className="flex flex-col items-center gap-3 pt-2"
+        >
+          <p className="text-white/40 text-xs uppercase tracking-widest font-display">Share the Vibes</p>
+          <div className="rounded-2xl bg-white p-3 shadow-lg shadow-white/5">
+            <img src={vibeHubQr} alt="Vibe Hub QR Code" className="w-36 h-36" />
+          </div>
+        </motion.div>
+
         {/* Footer badge */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.2, duration: 0.8 }}
-          className="flex justify-center pt-4"
+          className="flex justify-center pt-2 pb-4"
         >
           <a
             href="https://lovable.dev"
