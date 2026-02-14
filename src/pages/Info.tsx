@@ -34,6 +34,7 @@ const links = [
 
 const Info = () => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [isFlying, setIsFlying] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef });
   const orbTopY = useTransform(scrollYProgress, [0, 1], [0, -120]);
@@ -74,23 +75,48 @@ const Info = () => {
         <AmbientParticles />
       </motion.div>
 
-      {/* Floating astronaut */}
+      {/* Floating astronaut — click to fly around */}
       <motion.div
-        className="absolute z-20 pointer-events-none"
+        className="absolute z-20 cursor-pointer"
         style={{ right: "4%", bottom: "8%" }}
         initial={{ opacity: 0, y: 60 }}
-        animate={{
-          opacity: 0.7,
-          y: [0, -12, 0],
-          x: [0, 6, 0],
-          rotate: [-2, 2, -2],
+        animate={
+          isFlying
+            ? {
+                opacity: 0.9,
+                x: [0, -150, -250, -100, 100, 200, 50, 0],
+                y: [0, -200, -400, -300, -350, -150, -50, 0],
+                rotate: [0, -30, -60, -90, -120, -60, -20, 0],
+                scale: [1, 1.1, 0.9, 1.05, 0.95, 1.1, 1, 1],
+              }
+            : {
+                opacity: 0.7,
+                y: [0, -12, 0],
+                x: [0, 6, 0],
+                rotate: [-2, 2, -2],
+              }
+        }
+        transition={
+          isFlying
+            ? {
+                duration: 4,
+                ease: "easeInOut",
+                times: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1],
+              }
+            : {
+                opacity: { duration: 0.8, delay: 1.5 },
+                y: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 },
+                x: { duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 },
+                rotate: { duration: 9, repeat: Infinity, ease: "easeInOut", delay: 2 },
+              }
+        }
+        onClick={() => {
+          if (!isFlying) {
+            setIsFlying(true);
+            setTimeout(() => setIsFlying(false), 4000);
+          }
         }}
-        transition={{
-          opacity: { duration: 0.8, delay: 1.5 },
-          y: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 },
-          x: { duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 },
-          rotate: { duration: 9, repeat: Infinity, ease: "easeInOut", delay: 2 },
-        }}
+        onAnimationComplete={() => isFlying && setIsFlying(false)}
       >
         <img src={astronautBalloon} alt="Floating astronaut" className="w-[80px] sm:w-[110px] h-auto drop-shadow-2xl" />
       </motion.div>
