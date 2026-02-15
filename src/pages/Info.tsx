@@ -7,7 +7,8 @@ import astronautBalloon from "@/assets/astronaut-balloon.png";
 import cityscapeBg from "@/assets/cityscape-bg.png";
 import vibeHubQr from "@/assets/vibe-hub-qr.jpg";
 import AmbientParticles from "@/components/AmbientParticles";
-import AstronautKeepUp from "@/components/AstronautKeepUp";
+import FlappyAstronaut from "@/components/FlappyAstronaut";
+import ProjectShowcase from "@/components/ProjectShowcase";
 
 const WIFI_SSID = "FrontierTower";
 const WIFI_PASSWORD = "frontiertower995";
@@ -251,7 +252,7 @@ const Info = () => {
           <p className="text-white/30 text-[10px] mt-3">Redeem by end of event. Don't share outside the event.</p>
         </motion.div>
 
-        {/* Astronaut Keep-Up Game */}
+        {/* Flappy Astronaut Game */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -261,17 +262,33 @@ const Info = () => {
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg">🚀</span>
             <span className="font-display font-semibold text-white text-sm uppercase tracking-wider">
-              Astronaut Keep-Up
+              Flappy Astronaut
             </span>
           </div>
-          <AstronautKeepUp />
+          <FlappyAstronaut />
+        </motion.div>
+
+        {/* Project Showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.1, duration: 0.6 }}
+          className="rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/10 p-5"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-lg">🏗️</span>
+            <span className="font-display font-semibold text-white text-sm uppercase tracking-wider">
+              Project Showcase
+            </span>
+          </div>
+          <ProjectShowcase />
         </motion.div>
 
         {/* QR Code */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.1, duration: 0.6 }}
+          transition={{ delay: 2.15, duration: 0.6 }}
           className="flex flex-col items-center pt-2"
         >
           <div className="rounded-2xl bg-white p-3 shadow-lg shadow-white/5">
