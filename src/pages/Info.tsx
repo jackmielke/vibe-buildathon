@@ -7,6 +7,7 @@ import astronautBalloon from "@/assets/astronaut-balloon.png";
 import cityscapeBg from "@/assets/cityscape-bg.png";
 import vibeHubQr from "@/assets/vibe-hub-qr.jpg";
 import AmbientParticles from "@/components/AmbientParticles";
+import AstronautKeepUp from "@/components/AstronautKeepUp";
 
 const WIFI_SSID = "FrontierTower";
 const WIFI_PASSWORD = "frontiertower995";
@@ -248,6 +249,22 @@ const Info = () => {
             <li>Select Pro Plan 1 (monthly) & enter code at checkout</li>
           </ol>
           <p className="text-white/30 text-[10px] mt-3">Redeem by end of event. Don't share outside the event.</p>
+        </motion.div>
+
+        {/* Astronaut Keep-Up Game */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.05, duration: 0.6 }}
+          className="rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/10 p-5"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-lg">🚀</span>
+            <span className="font-display font-semibold text-white text-sm uppercase tracking-wider">
+              Astronaut Keep-Up
+            </span>
+          </div>
+          <AstronautKeepUp />
         </motion.div>
 
         {/* QR Code */}
